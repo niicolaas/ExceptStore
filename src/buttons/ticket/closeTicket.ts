@@ -1,6 +1,7 @@
 import { EmbedBuilder, TextChannel, NewsChannel } from "discord.js";
 import { Button } from "../../interfaces";
 import { createTranscript } from "discord-html-transcripts";
+import jConfig from "../../config/jConfig";
 
 export default {
   data: {
@@ -8,7 +9,7 @@ export default {
   },
   run: async (client, interaction, _args) => {
     const successEmbed = new EmbedBuilder()
-      .setDescription("The ticket will be closed in 10 seconds!")
+      .setDescription("Este ticket vai ser fechado em 10 segundos!")
       .setColor("#FF0000");
 
     await interaction.reply({ embeds: [successEmbed] });
@@ -19,18 +20,18 @@ export default {
     });
 
     const transcriptEmbed = new EmbedBuilder()
-      .setTitle(`${interaction.guild.name}'s Transcripts`)
-      .addFields({ name: `Closed by`, value: `${interaction.user.username}` })
+      .setTitle(`Transcrição do ticket de ${interaction.guild.name}`)
+      .addFields({ name: `Fechado por`, value: `${interaction.user.username}` })
       .setColor("Aqua")
       .setTimestamp();
 
-    const channel = await client.channels.fetch(`1172633728456065025`);
+    const channel = await client.channels.fetch(`${jConfig.json.channels.ticketsLogChannel}`);
 
     if (channel instanceof TextChannel || channel instanceof NewsChannel) {
       await channel.send({ embeds: [transcriptEmbed], files: [transcript] });
     } else {
       console.error(
-        `<#1172633728456065025> Channel is not a Text or News channel.`
+        `<#${jConfig.json.channels.ticketsLogChannel}> Channel is not a Text or News channel.`
       );
     }
 
