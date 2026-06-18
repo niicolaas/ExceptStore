@@ -14,7 +14,8 @@ export default {
       givewayChannel:     config.channels.givewayChannel     || "",
       suggestionsChannel: config.channels.suggestionsChannel || "",
       welcomeChannel:     config.channels.welcomeChannel     || "",
-      rankAlertsChannel:  (config.channels as any).rankAlertsChannel || "",
+      rankAlertsChannel:  config.channels.rankAlertsChannel || "",
+      ticketsLogChannel: config.channels.ticketsLogChannel || "",
     },
     roles: {
       customer: (config.roles as any).customer || "",
@@ -22,6 +23,7 @@ export default {
       silver:   (config.roles as any).silver   || "",
       gold:     (config.roles as any).gold     || "",
       diamond:  (config.roles as any).diamond  || "",
+      autorole: (config.roles as any).diamond || "",
     },
     messages: {
       termsInEnglish:       config.messages.termsInEnglish       || "",
@@ -30,6 +32,7 @@ export default {
       ticketDescription:    config.messages.ticketDescription    || "",
       commissionsTicket:    config.messages.commissionsTicket    || "",
       supportTicket:        config.messages.supportTicket        || "",
+      mentionBotMessage: config.messages.mentionBotMessage || "",
     },
   },
 };
