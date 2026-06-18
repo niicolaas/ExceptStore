@@ -18,7 +18,7 @@ Handles the entire flow — from product listing and ticket creation to payment 
 ## Features
 
 ### Store System
-- Register and manage Minecraft map products with name, price (BRL/USD), dimensions, builder, image, and download link
+- Register and manage products.
 - Product delivery and purchase tracking per customer
 
 ### Ticket System
@@ -33,7 +33,7 @@ Handles the entire flow — from product listing and ticket creation to payment 
 
 ### Customer Management
 - Full customer profile with purchase history and total invested
-- Automatic rank progression: `Customer → Bronze → Silver → Gold → Diamond`
+- Automatic rank progression: `Customer → Bronze → Silver → Gold → Diamond → Legend`
 - `/ranking` leaderboard with the top investors
 
 ### Moderation
@@ -42,7 +42,6 @@ Handles the entire flow — from product listing and ticket creation to payment 
 - Terms of Service management (`/tos`)
 
 ### Utilities
-- `/ping` — bot latency
 - `/profile` — view your or another member's profile
 - `/raffle` — raffle/giveaway integration
 - Auto-welcome message for new members
@@ -59,7 +58,6 @@ Handles the entire flow — from product listing and ticket creation to payment 
 | HTTP Server | Express |
 | Payment Gateway | Mercado Pago SDK |
 | Runtime | Node.js 20 |
-| Hosting | Discloud |
 
 ---
 
@@ -149,9 +147,7 @@ npm run build
 | `/dashboard` | Bot configuration panel |
 | `/ban` `/kick` `/mute` | Moderation actions |
 | `/clear` | Bulk delete messages |
-| `/suggestion` | Send a suggestion to the suggestions channel |
 | `/tos` | View or update the Terms of Service |
-| `/ping` | Check bot latency |
 | `/raffle` | Manage raffles and giveaways |
 
 ---
