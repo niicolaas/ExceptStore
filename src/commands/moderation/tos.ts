@@ -52,7 +52,7 @@ export default {
                         name: "📝  Preview",
                         value: terms.length > 1000 ? terms.slice(0, 997) + "..." : terms
                     })
-                    .setFooter({ text: "King Builds • Terms of Service", iconURL: interaction.guild?.iconURL() ?? undefined })
+                    .setFooter({ text: "Except Store • Terms of Service", iconURL: interaction.guild?.iconURL() ?? undefined })
                     .setTimestamp();
 
                 await interaction.reply({

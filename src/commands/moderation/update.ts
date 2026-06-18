@@ -8,6 +8,12 @@ export default {
         type: ApplicationCommandType.ChatInput,
         options: [
             {
+                name: "title",
+                description: "Type the update message title here",
+                type: ApplicationCommandOptionType.String,
+                required: true
+            },
+            {
                 name: "message",
                 description: "Type the main update message/description here",
                 type: ApplicationCommandOptionType.String,
@@ -67,6 +73,8 @@ export default {
 
         const user = interaction.user;
 
+        const updateTitleMessage = interaction.options.getString("title");
+
         const updateMessage = interaction.options.getString("message");
 
         const field1Name  = interaction.options.getString("field1_name");
@@ -77,16 +85,16 @@ export default {
         const field3Value = interaction.options.getString("field3_value");
 
         const image     = interaction.options.getString("image");
-        const thumbnail = interaction.options.getString("thumbnail") ?? 'https://i.imgur.com/cuT0fsb.png';
+        const thumbnail = interaction.options.getString("thumbnail") ?? 'https://i.imgur.com/cM7hePm.png';
 
         const updateEmbed = new EmbedBuilder()
-            .setColor('#FFD700')
-            .setTitle('👑 KING BUILDS | NEW UPDATE AVAILABLE')
+            .setColor('#8B5CF6')
+            .setTitle(`${updateTitleMessage}`)
             .setDescription(updateMessage)
             .setThumbnail(thumbnail)
             .setTimestamp()
             .setFooter({ 
-                text: `Published by ${user.username} • King Builds`, 
+                text: `Published by ${user.username} • Except Store`, 
                 iconURL: user.displayAvatarURL()
             });
 
