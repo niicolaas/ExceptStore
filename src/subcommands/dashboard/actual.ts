@@ -57,7 +57,7 @@ export default async (interaction: any) => {
 
         // ── Build embed ──────────────────────────────────────────────
         const dashboardPanel = new EmbedBuilder()
-            .setTitle(`👑 King Builds — Store Dashboard`)
+            .setTitle(`👑 Except Store — Store Dashboard`)
             .setDescription(
                 `**${MONTHS[month]} ${year}** — Here's a full overview of this month's store performance.\n` +
                 `> 🗓️ Day **${today}** of **${daysInMonth}** • Month progress: \`${progressBar}\``
@@ -65,7 +65,7 @@ export default async (interaction: any) => {
             .setColor(`#FFD700`)
             .setThumbnail(interaction.guild.iconURL())
             .setTimestamp()
-            .setFooter({ text: `King Builds Dashboard • Updated`, iconURL: interaction.guild.iconURL() })
+            .setFooter({ text: `Except Store Dashboard • Updated`, iconURL: interaction.guild.iconURL() })
             .setFields(
                 // ── Revenue ─────────────────────────────────────────
                 {
