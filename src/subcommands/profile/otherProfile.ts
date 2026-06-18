@@ -4,9 +4,9 @@ import clientHandler from "../../handlers/customerHandler";
 export default async (interaction: any, user: User) => {
   const clientEmbed = new EmbedBuilder()
     .setTitle(
-      `<:members:1132350885201195008> ${user.username}'s Profile`
+      `<:members:1132350885201195008> Perfil de ${user.username}`
     )
-    .setDescription(`Store profile and account history for ${user.username}.`)
+    .setDescription(`Perfil da loja e histórico de conta de ${user.username}.`)
     .setThumbnail(user.displayAvatarURL({ size: 1024 }))
     .setColor("Aqua")
     .setTimestamp()
@@ -24,17 +24,17 @@ export default async (interaction: any, user: User) => {
 
     clientEmbed.addFields(
       {
-        name: `<:nitroboost:1132362977597718528> Customer Rank`,
+        name: `<:nitroboost:1132362977597718528> Rank de Cliente`,
         value: `\`${client.rank}\``,
         inline: true
       },
       {
-        name: `<:livro:1124067809115246722> Total Purchases`,
+        name: `<:livro:1124067809115246722> Total de Compras`,
         value: `\`${client.boughts}\``,
         inline: true
       },
       {
-        name: `<:Dinheiro:1132363035290374154> Money Spent`,
+        name: `<:Dinheiro:1132363035290374154> Valor investido`,
         value: `\`$${client.moneyInvested}\``,
         inline: true
       }
