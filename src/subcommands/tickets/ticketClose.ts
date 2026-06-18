@@ -1,10 +1,11 @@
 import { createTranscript } from "discord-html-transcripts";
 import { EmbedBuilder, NewsChannel, TextChannel } from "discord.js";
+import jConfig from "../../config/jConfig";
 
 export default async (client: any, interaction:any) => {
 
     const successEmbed = new EmbedBuilder()
-            .setDescription('The purchase ticket will be closed in 10 seconds!')
+            .setDescription('Este ticket vai fechar em 10 segundos!')
             .setColor("#FF0000");
 
         interaction.deferReply();
@@ -25,7 +26,7 @@ export default async (client: any, interaction:any) => {
             .setColor('Aqua')
             .setTimestamp()
 
-        const channel = await client.channels.fetch(`1172633728456065025`);
+        const channel = await client.channels.fetch(jConfig.json.logs.log_channel_id);
 
         if (channel instanceof TextChannel || channel instanceof NewsChannel) {
             await channel.send({ embeds: [transcriptEmbed], files: [transcript] });
