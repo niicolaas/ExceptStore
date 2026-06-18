@@ -9,8 +9,8 @@ export default {
     guildID: process.env.GUILD_ID || "",
     devDbURI: process.env.URI || "", // Development database URI
     nodeEnv: process.env.NODE_ENV || "development",
-    paypalEmail: process.env.PAYPAL_EMAIL || "arthurgiribola@gmail.com",
-    mpEmail: process.env.MP_EMAIL || "arthurgiribola@gmail.com",
+    paypalEmail: process.env.PAYPAL_EMAIL || "test@gmail.com",
+    mpEmail: process.env.MP_EMAIL || "test@gmail.com",
     mpToken: process.env.MP_TOKEN || "",
   },
 };
