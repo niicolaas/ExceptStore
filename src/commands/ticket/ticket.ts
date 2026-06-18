@@ -80,56 +80,61 @@ export default {
         await ticketLockChannel(interaction);
         return;
       case "setup":
+        await interaction.deferReply({ ephemeral: true });
+
         const embed = new EmbedBuilder()
           .setTitle(`<:Star_2:1124067865503465573> Ticket Central`)
           .setDescription(`${jConfig.json.messages.ticketDescription}`)
           .setFields({
-            name: "<:developer:1124067840698359970> Choose one: ",
-            value: `<:esmeralda:1124067938585030666> Comissions \n <:livro:1124067809115246722> Support \n <:cenoura:1124067907169701979> Verify Purchase`,
+            name: "<:developer:1124067840698359970> Escolha uma opção:",
+            value: `<:livro:1124067809115246722> Dúvida \n <:esmeralda:1124067938585030666> Orçamento`,
           })
+          .setImage("https://i.imgur.com/Q6oAYKe.png")
           .setColor("#00FFFF")
           .setFooter({
-            text: `Service from 2 pm to 9 pm, hour of Brasília Brazil (Except on holidays, Sundays and Saturdays)`,
+            text: `Atendimento das 14h às 21h (Horário de Brasília) — Exceto feriados, sábados e domingos`,
           });
 
         const menu = new StringSelectMenuBuilder()
-          .setPlaceholder("Choose one ticket option")
+          .setPlaceholder("Selecione o tipo de atendimento")
           .setOptions(
             {
-              label: `Comissions`,
-              description: "Click to confirm",
-              value: `comissionOption`,
-              emoji: "<:esmeralda:1124067938585030666>",
-            },
-            {
-              label: `Support`,
-              description: "Click to confirm",
-              value: `supportOption`,
+              label: `Dúvida`,
+              description: "Tire suas dúvidas conosco",
+              value: `duvidaOption`,
               emoji: "<:livro:1124067809115246722>",
             },
             {
-              label: `Verify purchase`,
-              description: "Click to confirm",
-              value: `verifyPurchaseOption`,
-              emoji: "<:cenoura:1124067907169701979>",
+              label: `Orçamento`,
+              description: "Solicite um orçamento",
+              value: `orcamentoOption`,
+              emoji: "<:esmeralda:1124067938585030666>",
             }
           );
 
-        interaction.deferReply();
+        let ticketChannel;
+        try {
+          ticketChannel = await client.channels.fetch(
+            jConfig.json.channels.ticketChannel
+          );
+        } catch (err) {
+          console.error(`Erro ao buscar o canal de ticket: ${err}`);
+          await interaction.editReply({ content: "❌ Canal de ticket não encontrado ou sem permissão de acesso." });
+          return;
+        }
 
-        const ticketChannel = await client.channels.fetch(
-          `1135670450127650816`
-        );
-
-        if (ticketChannel == undefined) return;
+        if (!ticketChannel) {
+          await interaction.editReply({ content: "❌ Canal de ticket não encontrado." });
+          return;
+        }
 
         if (
           ticketChannel instanceof TextChannel ||
           ticketChannel instanceof NewsChannel
         ) {
-          await ticketChannel.send({ embeds: [embed] }).then((msg) => {
+          await ticketChannel.send({ embeds: [embed] }).then(async (msg) => {
             menu.setCustomId(`ticketCreate-${msg.id}`);
-            msg.edit({
+            await msg.edit({
               components: [
                 new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
                   menu
@@ -137,10 +142,10 @@ export default {
               ],
             });
           });
+          await interaction.editReply({ content: "✅ Mensagem de ticket enviada com sucesso!" });
         } else {
-          console.error(
-            `O canal <@${ticketChannel.id}> não é um canal de textou ou de noticias.`
-          );
+          console.error(`O canal ${ticketChannel.id} não é um canal de texto ou de notícias.`);
+          await interaction.editReply({ content: "❌ O canal configurado não é um canal de texto válido." });
         }
         return;
       case "close":
