@@ -22,49 +22,43 @@ export default {
         .setTitle(`<:Star_2:1124067865503465573> Ticket Central`)
         .setDescription(`${jConfig.json.messages.ticketDescription}`)
         .setFields({
-          name: "<:developer:1124067840698359970> Choose one: ",
-          value: `<:esmeralda:1124067938585030666> Comissions \n <:livro:1124067809115246722> Support \n <:cenoura:1124067907169701979> Verify Purchase`,
+          name: "<:developer:1124067840698359970> Escolha uma opção:",
+          value: `<:livro:1124067809115246722> Dúvida \n <:esmeralda:1124067938585030666> Orçamento`,
         })
+        .setImage("https://i.imgur.com/Q6oAYKe.png")
         .setColor("#00FFFF")
         .setFooter({
-          text: `Service from 2 pm to 9 pm, hour of Brasília Brazil (Except on holidays, Sundays and Saturdays)`,
+          text: `Atendimento das 14h às 21h (Horário de Brasília) — Exceto feriados, sábados e domingos`,
         });
 
       const menu = new StringSelectMenuBuilder()
-        .setPlaceholder("Choose one ticket option")
+        .setPlaceholder("Selecione o tipo de atendimento")
         .setOptions(
           {
-            label: `Comissions`,
-            description: "Click to confirm",
-            value: `comissionOption`,
-            emoji: "<:esmeralda:1124067938585030666>",
-          },
-          {
-            label: `Support`,
-            description: "Click to confirm",
-            value: `supportOption`,
+            label: `Dúvida`,
+            description: "Tire suas dúvidas conosco",
+            value: `duvidaOption`,
             emoji: "<:livro:1124067809115246722>",
           },
           {
-            label: `Verify purchase`,
-            description: "Click to confirm",
-            value: `verifyPurchaseOption`,
-            emoji: "<:cenoura:1124067907169701979>",
+            label: `Orçamento`,
+            description: "Solicite um orçamento",
+            value: `orcamentoOption`,
+            emoji: "<:esmeralda:1124067938585030666>",
           }
         );
 
       let ticketOption;
 
       switch (interaction.values[0]) {
-        case "comissionOption":
-          ticketOption = "Comissions";
+        case "duvidaOption":
+          ticketOption = "duvida";
           break;
-        case "supportOption":
-          ticketOption = "Support";
+        case "orcamentoOption":
+          ticketOption = "orcamento";
           break;
-        case "verifyPurchaseOption":
-          ticketOption = "Verify Purchase";
-          break;
+        default:
+          return;
       }
 
       const ticketChannelName = `${ticketOption}-${interaction.user.username.toLowerCase()}-ticket`;
@@ -82,7 +76,7 @@ export default {
               PermissionFlagsBits.ViewChannel,
             ],
           },
-          {
+          /*{
             id: "1135754614294192139", // SUPPORT PERMISSION
             allow: [
               PermissionFlagsBits.SendMessages,
@@ -95,7 +89,7 @@ export default {
               PermissionFlagsBits.SendMessages,
               PermissionFlagsBits.ViewChannel,
             ],
-          },
+          },*/
           {
             id: interaction.guild.roles.everyone,
             deny: [PermissionFlagsBits.ViewChannel],
@@ -103,25 +97,27 @@ export default {
         ],
       });
 
-      if (interaction.values[0] == "comissionOption") {
+      if (interaction.values[0] === "orcamentoOption") {
         ticketChannel.send({
           content: `${jConfig.json.messages.commissionsTicket}`,
         });
-      } else if (interaction.values[0] == "supportOption") {
+      } else if (interaction.values[0] === "duvidaOption") {
         ticketChannel.send({
           content: `${jConfig.json.messages.supportTicket}`,
         });
       }
 
+      const ticketLabel = ticketOption === "orcamento" ? "Orçamento" : "Dúvida";
+
       const ticketEmbedFinal = new EmbedBuilder()
-        .setTitle("Your Ticket")
+        .setTitle("Seu Ticket foi criado!")
         .setDescription(
-          "This is your TICKET, a member of our team will speak with you shortly."
+          "Um membro da nossa equipe falará com você em breve."
         )
         .setColor("#00FFFF")
         .addFields({
-          name: "Type of ticket",
-          value: `${ticketOption}`,
+          name: "Tipo de atendimento",
+          value: ticketLabel,
           inline: true,
         })
         .setThumbnail(
@@ -131,7 +127,7 @@ export default {
 
       const closeTicketBtn = new ButtonBuilder()
         .setCustomId("closeTicket")
-        .setLabel("Close Ticket")
+        .setLabel("Fechar ticket")
         .setEmoji("<:Desligado:1123390698528452689>")
         .setStyle(ButtonStyle.Danger);
 
@@ -142,7 +138,7 @@ export default {
       });
 
       const successEmbed = new EmbedBuilder()
-        .setDescription("Your ticket has been created!")
+        .setDescription("Seu ticket foi criado!")
         .setColor("#00c04b");
 
       const goTicketButton = new ButtonBuilder()
