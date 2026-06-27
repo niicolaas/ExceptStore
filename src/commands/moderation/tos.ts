@@ -39,30 +39,30 @@ export default {
 
         if (sub === "view") {
             try {
-                const doc = await BotConfig.findOne({ key: "termsEnglish" });
-                const terms = doc?.value ?? jConfig.json.messages.termsInEnglish ?? "No Terms of Service configured.";
+                const doc = await BotConfig.findOne({ key: "termsPortuguese" });
+                const terms = doc?.value ?? jConfig.json.messages.termsInPortuguese ?? "Nenhum Termo de Serviço configurado.";
 
                 const buffer = Buffer.from(terms, "utf-8");
 
                 const embed = new EmbedBuilder()
                     .setColor("#800080")
-                    .setTitle("📋  Terms of Service")
-                    .setDescription("> The full Terms of Service is attached below as a text file.")
+                    .setTitle("📋  Termos de Serviço")
+                    .setDescription("> Os Termos de Serviço completos estão anexados abaixo como arquivo de texto.")
                     .addFields({
-                        name: "📝  Preview",
+                        name: "📝  Prévia",
                         value: terms.length > 1000 ? terms.slice(0, 997) + "..." : terms
                     })
-                    .setFooter({ text: "Except Store • Terms of Service", iconURL: interaction.guild?.iconURL() ?? undefined })
+                    .setImage("https://i.imgur.com/IieBKur.png")
+                    .setFooter({ text: "Except Store • Termos de Serviço", iconURL: interaction.guild?.iconURL() ?? undefined })
                     .setTimestamp();
 
                 await interaction.reply({
                     embeds: [embed],
-                    files: [{ attachment: buffer, name: "terms-of-service.txt" }],
-                    ephemeral: true
+                    files: [{ attachment: buffer, name: "termos-de-servico.txt" }]
                 });
             } catch (err) {
                 console.error("[ToS View] Error:", err);
-                await interaction.reply({ content: "❌ Failed to retrieve the Terms of Service.", ephemeral: true });
+                await interaction.reply({ content: "❌ Falha ao recuperar os Termos de Serviço.", ephemeral: true });
             }
         }
 
@@ -71,8 +71,8 @@ export default {
 
             try {
                 await BotConfig.findOneAndUpdate(
-                    { key: "termsEnglish" },
-                    { key: "termsEnglish", value: content },
+                    { key: "termsPortuguese" },
+                    { key: "termsPortuguese", value: content },
                     { upsert: true, new: true }
                 );
 

@@ -63,7 +63,7 @@ export default {
             },
             {
                 name: "thumbnail",
-                description: "Thumbnail URL (default: King Builds logo)",
+                description: "Thumbnail URL (default: Except Store logo)",
                 type: ApplicationCommandOptionType.String,
                 required: false
             }

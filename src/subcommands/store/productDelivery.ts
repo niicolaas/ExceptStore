@@ -94,7 +94,7 @@ export default async (interaction: any) => {
                 { name: "📅  Date",           value: `<t:${Math.floor(Date.now() / 1000)}:F>`,          inline: true }
             )
             .setThumbnail(product.image ?? null)
-            .setFooter({ text: "King Builds Store • Thank you for your purchase!" })
+            .setFooter({ text: "Except Store Store • Thank you for your purchase!" })
             .setTimestamp();
 
         const closeTicketBtn = new ButtonBuilder()

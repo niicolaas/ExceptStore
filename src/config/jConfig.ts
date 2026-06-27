@@ -23,7 +23,8 @@ export default {
       silver:   (config.roles as any).silver   || "",
       gold:     (config.roles as any).gold     || "",
       diamond:  (config.roles as any).diamond  || "",
-      autorole: (config.roles as any).diamond || "",
+      autorole: (config.roles as any).autorole || "1517153574210113638",
+      staff: (config.roles as any).staff || "1517149263174439093"
     },
     messages: {
       termsInEnglish:       config.messages.termsInEnglish       || "",

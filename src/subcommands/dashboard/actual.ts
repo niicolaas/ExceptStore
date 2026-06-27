@@ -107,10 +107,10 @@ export default async (interaction: any) => {
                 }
             );
 
-        await interaction.reply({ embeds: [dashboardPanel], ephemeral: true });
+        await interaction.reply({ embeds: [dashboardPanel], ephemeral: false });
 
     } catch (err) {
         console.error('[Dashboard] Error fetching store data:', err);
-        await interaction.reply({ content: '❌ Failed to load dashboard data.', ephemeral: true });
+        await interaction.reply({ content: '❌ Failed to load dashboard data.', ephemeral: false });
     }
 }

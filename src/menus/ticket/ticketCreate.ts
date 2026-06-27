@@ -76,14 +76,14 @@ export default {
               PermissionFlagsBits.ViewChannel,
             ],
           },
-          /*{
-            id: "1135754614294192139", // SUPPORT PERMISSION
+          {
+            id: jConfig.json.roles.staff, // SUPPORT PERMISSION
             allow: [
               PermissionFlagsBits.SendMessages,
               PermissionFlagsBits.ViewChannel,
             ],
           },
-          {
+          /*{
             id: "1135754266552827904", // SUPPORT PERMISSION
             allow: [
               PermissionFlagsBits.SendMessages,
@@ -142,7 +142,7 @@ export default {
         .setColor("#00c04b");
 
       const goTicketButton = new ButtonBuilder()
-        .setLabel("Go to ticket")
+        .setLabel("Ir para o ticket")
         .setURL(ticketChannel.url)
         .setStyle(ButtonStyle.Link);
 

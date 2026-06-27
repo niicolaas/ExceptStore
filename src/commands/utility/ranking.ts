@@ -42,7 +42,7 @@ export default {
 
             const embed = new EmbedBuilder()
                 .setColor("#FFD700")
-                .setTitle("👑  King Builds — Customer Leaderboard")
+                .setTitle("👑  Except Store — Customer Leaderboard")
                 .setDescription(rows.join("\n\n"))
                 .setThumbnail(interaction.guild?.iconURL() ?? null)
                 .setFooter({
