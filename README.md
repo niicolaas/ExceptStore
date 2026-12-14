@@ -100,8 +100,8 @@ src/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/exceptstore-bot.git
-cd exceptstore-bot
+git clone https://github.com/niicolaas/ExceptStore.git
+cd ExceptStore
 
 # 2. Install dependencies
 npm install
